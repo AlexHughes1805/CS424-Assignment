@@ -1,0 +1,38 @@
+option-trace=true;
+
+graph Modulo4Counter {
+    // Boolean variables for the two registers and output
+    bool r1;
+    bool r2;
+    bool y;
+    
+    // Counter to track transitions
+    int step;
+    
+    // Abstract start node (initial state before computation)
+    abstract start node S0 {}
+    abstract node S1 {}
+    abstract node S2 {}
+    abstract node S3 {}
+    abstract final node S4 {}
+
+    edge {S0 -> +}    
+    edge {S1 -> +} 
+    edge {S2 -> +} 
+    edge {S3 -> +} 
+    edge {S4 -> +}
+    
+    
+    goal {
+        // Specify initial conditions: r1=false, r2=false, step=0
+        assert initial(r1) == false;
+        assert initial(r2) == false;
+        assert initial(step) == 0;
+        
+        // Verify that after 4 transitions, y is true
+        assert (step == 4 && y == true);
+        
+        // Check for path length of 4 (4 edges = 4 transitions)
+        check for 4
+    }
+}
